@@ -1,4 +1,3 @@
-import os
 from typing import Literal, Optional
 
 from google import genai
@@ -39,12 +38,17 @@ Rules:
 
 
 class SQLAgent:
-    """Wraps Google Gemini with structured outputs for SQL generation and clarification."""
+    """Wraps Google Gemini 4 Hydrogen with structured outputs for SQL generation and clarification."""
 
-    def __init__(self, model: Optional[str] = None) -> None:
+    def __init__(
+        self,
+        model: str = "gemini-4-hydrogen",
+        thinking_level: Literal["LOW", "MEDIUM", "HIGH", "XHIGH"] = "LOW",
+    ) -> None:
         settings.validate()
         self.client = genai.Client(api_key=settings.GEMINI_API_KEY)
-        self.model = model or os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+        self.model = model
+        self.thinking_level = thinking_level
 
     def ask(
         self,
@@ -83,6 +87,9 @@ class SQLAgent:
                 response_mime_type="application/json",
                 response_schema=AgentResponse,
                 temperature=0.0,
+                thinking_config=types.ThinkingConfig(
+                    thinking_level=self.thinking_level,
+                ),
             ),
         )
 
