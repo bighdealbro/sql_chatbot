@@ -42,7 +42,7 @@ class SQLAgent:
 
     def __init__(
         self,
-        model: str = "gemini-4-hydrogen",
+        model: str = "gemini-3.5-flash",
         thinking_level: Literal["LOW", "MEDIUM", "HIGH", "XHIGH"] = "LOW",
     ) -> None:
         settings.validate()
