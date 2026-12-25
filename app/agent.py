@@ -38,12 +38,12 @@ Rules:
 
 
 class SQLAgent:
-    """Wraps Google Gemini 4 Hydrogen with structured outputs for SQL generation and clarification."""
+    """Wraps Google Gemini 3.5 Flash with structured outputs for SQL generation and clarification."""
 
     def __init__(
         self,
         model: str = "gemini-3.5-flash",
-        thinking_level: Literal["LOW", "MEDIUM", "HIGH", "XHIGH"] = "LOW",
+        thinking_level: Literal["LOW", "MEDIUM", "HIGH", "XHIGH"] = "MEDIUM",
     ) -> None:
         settings.validate()
         self.client = genai.Client(api_key=settings.GEMINI_API_KEY)
